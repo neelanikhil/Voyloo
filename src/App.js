@@ -1,7 +1,9 @@
 // src/App.js
 import React from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { SignedIn, SignedOut, RedirectToSignIn } from "@clerk/clerk-react";
 import Login from "./pages/Login";
+import SignUp from "./pages/SignUp";
 import Dashboard from "./pages/Dashboard";
 import News from "./pages/News";
 import Vault from "./pages/Vault";
@@ -12,12 +14,25 @@ function App() {
   return (
     <Router>
       <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/news" element={<News />} />
-    <Route path="/vault" element={<Vault />} />
-    <Route path="/advisors" element={<Advisors />} />
+        <Route path="/login" element={<><SignedOut><Login /></SignedOut><SignedIn><Navigate to="/dashboard" /></SignedIn></>} />
+        <Route path="/sign-up" element={<><SignedOut><SignUp /></SignedOut><SignedIn><Navigate to="/dashboard" /></SignedIn></>} />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        <Route
+          path="/dashboard"
+          element={<><SignedIn><Dashboard /></SignedIn><SignedOut><RedirectToSignIn /></SignedOut></>}
+        />
+        <Route
+          path="/news"
+          element={<><SignedIn><News /></SignedIn><SignedOut><RedirectToSignIn /></SignedOut></>}
+        />
+        <Route
+          path="/vault"
+          element={<><SignedIn><Vault /></SignedIn><SignedOut><RedirectToSignIn /></SignedOut></>}
+        />
+        <Route
+          path="/advisors"
+          element={<><SignedIn><Advisors /></SignedIn><SignedOut><RedirectToSignIn /></SignedOut></>}
+        />
       </Routes>
     </Router>
   );

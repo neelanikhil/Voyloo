@@ -1,5 +1,6 @@
 // src/components/Header.js
 import React from "react";
+import { UserButton } from "@clerk/clerk-react";
 import "./Header.css";
 
 function Header() {
@@ -67,20 +68,7 @@ function Header() {
           <span className="notification-badge">3</span>
         </button>
 
-        <div className="user-profile-dropdown">
-          <div className="user-avatar">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <circle cx="10" cy="10" r="9" fill="#6366F1" />
-              <text x="10" y="14" textAnchor="middle" fill="white" fontSize="10" fontWeight="600">
-                S
-              </text>
-            </svg>
-          </div>
-          <span className="user-label">Student</span>
-          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-            <path d="M3 4.5L6 7.5L9 4.5" stroke="#64748B" strokeWidth="1.5" strokeLinecap="round" />
-          </svg>
-        </div>
+        <UserButton />
 
         <button className="premium-btn">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
